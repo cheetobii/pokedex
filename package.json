@@ -1,3 +1,4 @@
+
 {
   "name": "pokedex",
   "private": true,
@@ -6,11 +7,11 @@
   "homepage": "https://cheetobii.github.io/pokedex/",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist --nojekyll"
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.3.1",
