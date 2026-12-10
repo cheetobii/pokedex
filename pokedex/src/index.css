@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DiccPrompt DEX — estilo "dispositivo retro"
+   Carcasa roja, pantalla LCD verde, luces LED y botones físicos
+   ============================================================ */
+
+@theme {
+  --color-primary-400: #d62839;   /* rojo carcasa */
+  --color-secondary-400: #ffffff;
+  --color-accent-400: #ffd23f;    /* amarillo LED */
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", monospace;
+}
+
+:root {
+  --shell: #d62839;
+  --shell-dark: #9e1b2a;
+  --shell-deep: #6d0f1b;
+  --screen: #c9e6b8;
+  --screen-dark: #8fbf7a;
+  --ink: #1d2b1a;
+  --lens: #2fb3ff;
+  --bezel: #2a2d34;
+  @apply font-sans antialiased;
+  color: var(--ink);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  @apply box-border;
+}
+
+html,
+body,
+#root {
+  @apply w-full min-w-[320px] min-h-full h-full m-0 p-0;
+}
+
+body {
+  background-color: #1b1e24;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(214, 40, 57, 0.25), transparent 28rem),
+    radial-gradient(circle at 85% 90%, rgba(47, 179, 255, 0.18), transparent 26rem),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 12px);
+}
+
+a { @apply text-inherit no-underline; }
+ul { @apply m-0 p-0 list-none; }
+
+#root { @apply p-5; }
+
+/* ---------- Carcasa ---------- */
+#root .page {
+  @apply flex w-full h-full min-h-0 gap-5 p-5 rounded-[28px];
+  background: linear-gradient(160deg, var(--shell) 0%, var(--shell-dark) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.25),
+    inset 0 -6px 0 rgba(0,0,0,0.25),
+    0 24px 60px rgba(0,0,0,0.5);
+}
+
+#root .page .page-right {
+  @apply flex flex-1 min-w-0 min-h-0 flex-col gap-5;
+}
+
+/* ---------- Encabezado ---------- */
+#root header.page-header {
+  @apply grid grid-cols-[minmax(220px,1fr)_minmax(220px,420px)_minmax(120px,1fr)] items-center gap-4 min-h-[88px] px-5 py-3 rounded-2xl;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.22));
+  border: 2px solid rgba(0,0,0,0.25);
+  color: #fff;
+}
+
+.brand { @apply flex min-w-0 items-center gap-4; }
+
+.lens {
+  @apply relative block w-14 h-14 flex-none rounded-full;
+  background-color: #1a9bf0;
+  background-image: radial-gradient(circle at 32% 30%, #e6f6ff 0 14%, rgba(230,246,255,0) 32%);
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 3px var(--shell-deep), 0 0 22px rgba(47,179,255,0.65);
+  animation: lens-glow 3s ease-in-out infinite;
+}
+
+.leds { @apply flex gap-2 self-start mt-1; }
+.led { @apply block w-3 h-3 rounded-full; border: 2px solid var(--shell-deep); }
+.led-red    { background: #ff5a6a; box-shadow: 0 0 8px #ff5a6a; }
+.led-yellow { background: var(--color-accent-400); box-shadow: 0 0 8px var(--color-accent-400); }
+.led-green  { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+
+.brand h1 {
+  @apply m-0 flex items-baseline gap-2 text-[0.95rem] leading-none;
+  font-family: var(--font-pixel);
+  text-shadow: 3px 3px 0 var(--shell-deep);
+}
+.brand h1 small {
+  @apply text-[0.55rem] px-2 py-1 rounded;
+  background: var(--color-accent-400);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.searchbar {
+  @apply flex min-h-[44px] items-center gap-3 px-4 rounded-full text-sm font-medium;
+  background: rgba(255,255,255,0.92);
+  color: #6b6f7a;
+  box-shadow: inset 0 3px 0 rgba(0,0,0,0.12);
+  transition: box-shadow 180ms ease;
+}
+.searchbar:hover { box-shadow: inset 0 3px 0 rgba(0,0,0,0.12), 0 0 0 3px var(--color-accent-400); }
+
+.profile {
+  @apply justify-self-end flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold;
+  background: var(--bezel);
+  color: #fff;
+  box-shadow: 0 4px 0 #000;
+}
+
+/* ---------- Barra lateral (botonera) ---------- */
+.sidebar {
+  @apply w-[104px] flex-none px-3 py-5 rounded-2xl;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.22));
+  border: 2px solid rgba(0,0,0,0.25);
+}
+.sidebar nav { @apply flex h-full flex-col justify-between; }
+.sidebar ul  { @apply flex flex-col gap-4; }
+
+.sidebar li a {
+  @apply flex w-full h-[72px] flex-col items-center justify-center gap-1 rounded-2xl text-[0.62rem] font-bold uppercase tracking-wider;
+  background: var(--bezel);
+  color: #c9ccd4;
+  box-shadow: 0 6px 0 #000, inset 0 2px 0 rgba(255,255,255,0.12);
+  transition: transform 120ms ease, box-shadow 120ms ease, color 120ms ease;
+}
+.sidebar li a:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 0 #000, inset 0 2px 0 rgba(255,255,255,0.12); }
+.sidebar li a:active { transform: translateY(5px); box-shadow: 0 1px 0 #000; }
+.sidebar li a.active {
+  background: var(--lens);
+  color: #fff;
+  box-shadow: 0 6px 0 #0a5a8f, 0 0 18px rgba(47,179,255,0.55);
+}
+
+.sidebar-grill { @apply flex flex-col items-center gap-2 pb-2; }
+.sidebar-grill i { @apply block w-12 h-[5px] rounded-full; background: var(--shell-deep); box-shadow: inset 0 1px 2px rgba(0,0,0,0.5); }
+
+/* ---------- Pantalla ---------- */
+.page-right > div {
+  @apply relative min-h-0 overflow-auto p-7 rounded-2xl;
+  border: 14px solid var(--bezel) !important;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px),
+    var(--screen);
+  box-shadow: inset 0 0 40px rgba(29,43,26,0.25), 0 0 0 3px var(--shell-deep);
+}
+
+.content-header {
+  @apply flex items-center justify-between min-h-[52px] mb-6 pb-4;
+  border-bottom: 3px dashed var(--screen-dark);
+}
+.content-header h2 {
+  @apply m-0 text-[clamp(0.85rem,1.6vw,1.1rem)] leading-snug;
+  font-family: var(--font-pixel);
+  color: var(--ink);
+}
+.content-header::after {
+  content: "● EN LÍNEA";
+  @apply text-[0.6rem] font-bold px-3 py-1 rounded-full;
+  background: var(--ink);
+  color: #7dff9b;
+  letter-spacing: 0.1em;
+}
+
+.large-title { @apply m-0 mb-4 text-2xl; font-family: var(--font-pixel); }
+
+.page-right > div > h2 {
+  @apply m-0 mb-4 text-[0.7rem] uppercase tracking-[0.2em];
+  font-family: var(--font-pixel);
+  color: #3b5a33;
+}
+
+.page-right > div > p {
+  @apply m-0 mb-3 px-5 py-4 rounded-xl text-sm font-bold;
+  background: rgba(255,255,255,0.45);
+  border: 2px solid var(--screen-dark);
+  color: #2d4527;
+}
+
+.page-right > div > section { @apply mb-7; }
+
+/* ---------- Crear carpeta ---------- */
+.folder-create { @apply flex max-w-[520px] gap-3; }
+
+.folder-create input {
+  @apply min-w-0 flex-1 h-12 px-4 rounded-xl text-sm font-bold outline-none;
+  background: #fff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.folder-create input::placeholder { color: #8a948a; font-weight: 500; }
+.folder-create input:focus { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--shell); }
+
+.folder-create button {
+  @apply w-12 h-12 flex-none flex items-center justify-center p-0 rounded-full text-2xl font-bold leading-none cursor-pointer;
+  background: var(--shell);
+  color: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.folder-create button:hover  { transform: translateY(-2px) rotate(90deg); box-shadow: 0 7px 0 var(--ink); }
+.folder-create button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.folder-create button:focus-visible { outline: 3px solid var(--color-accent-400); outline-offset: 3px; }
+
+/* ---------- Tarjetas de carpeta (estilo cartucho) ---------- */
+.folder {
+  @apply relative flex w-[200px] min-h-[150px] flex-col justify-end p-4 pt-10 rounded-2xl cursor-pointer;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.folder::before {
+  content: "";
+  @apply absolute top-0 left-0 right-0 h-7 rounded-t-[12px];
+  background:
+    radial-gradient(circle at 18px 50%, #fff 0 5px, transparent 6px),
+    linear-gradient(90deg, var(--shell), #ff6b5a);
+  border-bottom: 3px solid var(--ink);
+}
+.folder::after {
+  content: "";
+  @apply absolute right-3 top-2 w-3 h-3 rounded-full;
+  background: var(--color-accent-400);
+  border: 2px solid var(--ink);
+}
+.folder:nth-child(3n+2)::before { background: radial-gradient(circle at 18px 50%, #fff 0 5px, transparent 6px), linear-gradient(90deg, #1f8fd6, var(--lens)); }
+.folder:nth-child(3n+3)::before { background: radial-gradient(circle at 18px 50%, #fff 0 5px, transparent 6px), linear-gradient(90deg, #2f9e55, #4ade80); }
+
+.folder:hover { transform: translate(-3px,-3px) rotate(-1deg); box-shadow: 10px 10px 0 var(--ink); }
+
+.folder > div:first-child { @apply mb-2 text-base font-bold; color: var(--ink); }
+.folder > div:nth-child(2) {
+  @apply mb-1 text-[1.4rem] leading-none;
+  font-family: var(--font-pixel);
+  color: var(--shell);
+}
+.folder > div:nth-child(2)::after {
+  content: " prompts";
+  @apply text-[0.7rem] font-bold;
+  font-family: var(--font-sans);
+  color: #6b6f7a;
+}
+.folder > div:nth-child(3) {
+  @apply mt-3 pt-2 text-[0.7rem] font-medium;
+  color: #6b6f7a;
+  border-top: 2px dashed #d5d8de;
+}
+
+@keyframes lens-glow {
+  0%, 100% { box-shadow: 0 0 0 3px var(--shell-deep), 0 0 14px rgba(47,179,255,0.45); }
+  50%      { box-shadow: 0 0 0 3px var(--shell-deep), 0 0 30px rgba(47,179,255,0.95); }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 720px) {
+  #root { @apply p-2; }
+  #root .page { @apply flex-col gap-3 p-3 rounded-[20px]; }
+  #root .page .page-right { @apply flex-1 gap-3; }
+  #root header.page-header { @apply grid-cols-[1fr_auto] min-h-[70px] px-3 py-3; }
+  .lens { @apply w-10 h-10; border-width: 4px; }
+  .leds { @apply hidden; }
+  .brand { @apply gap-3; }
+  .brand h1 { @apply text-[0.62rem]; }
+  .searchbar { @apply col-span-2 row-start-2 min-w-0 min-h-[40px]; }
+  .profile { @apply px-3; }
+  .profile span { @apply hidden; }
+  .sidebar { @apply order-last w-full flex-none p-2; }
+  .sidebar nav { @apply flex-row; }
+  .sidebar ul { @apply flex-1 flex-row gap-3; }
+  .sidebar li { @apply flex-1; }
+  .sidebar li a { @apply h-[58px]; }
+  .sidebar-grill { @apply hidden; }
+  .page-right > div { @apply p-4; border-width: 8px !important; }
+  .folder { @apply w-full; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
